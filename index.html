@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boxing Day Sports Special | R500 Voucher</title>
+<title>Boxing Day R500 Special | South Africa</title>
 
 <style>
 * {
@@ -15,186 +15,220 @@
 }
 
 body {
-    background: #101010;
+    background: #090909;
     color: white;
-    min-height: 100vh;
 }
 
-.top-bar {
-    background: #e30613;
-    padding: 17px 20px;
+.top-strip {
+    background: #d90016;
     text-align: center;
-    font-size: 13px;
-    font-weight: bold;
+    padding: 11px;
+    font-size: 12px;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
 header {
-    background: #080808;
-    padding: 20px;
-    border-bottom: 3px solid #e30613;
+    height: 75px;
+    background: #101010;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    padding: 0 7%;
+    border-bottom: 1px solid #333;
 }
 
-.logo {
-    font-size: 35px;
+.brand {
+    font-size: 29px;
     font-weight: 1000;
-    font-style: italic;
-    letter-spacing: -2px;
-    color: white;
+    letter-spacing: -1px;
 }
 
-.logo span {
-    color: #e30613;
+.brand span {
+    color: #ed1428;
+}
+
+.header-label {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
 .hero {
-    min-height: 550px;
-    padding: 65px 20px;
-    text-align: center;
+    min-height: 650px;
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
+    padding: 55px 20px;
+    position: relative;
     background:
-    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.55)),
-    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=85")
-    center/cover no-repeat;
+        linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.55), rgba(0,0,0,.9)),
+        url("https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
 }
 
 .hero-content {
-    max-width: 650px;
+    width: 100%;
+    max-width: 700px;
 }
 
-.badge {
+.eyebrow {
     display: inline-block;
-    background: #e30613;
     padding: 10px 20px;
-    font-size: 13px;
-    font-weight: bold;
+    background: #d90016;
+    font-size: 12px;
+    font-weight: 900;
     letter-spacing: 2px;
-    border-radius: 4px;
+    border-radius: 3px;
     margin-bottom: 25px;
 }
 
 h1 {
-    font-size: clamp(38px, 8vw, 68px);
+    font-size: clamp(43px, 8vw, 76px);
+    line-height: .98;
     font-weight: 1000;
-    line-height: 1;
     text-transform: uppercase;
-    text-shadow: 0 4px 15px #000;
 }
 
 h1 span {
-    color: #ff2635;
+    color: #ed1428;
 }
 
-.hero-description {
-    font-size: 17px;
-    line-height: 1.6;
-    color: #e0e0e0;
+.description {
+    max-width: 510px;
     margin: 22px auto;
-    max-width: 500px;
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-.voucher-card {
+.voucher {
     max-width: 440px;
-    margin: 30px auto;
-    padding: 30px 20px;
-    background: linear-gradient(135deg, #e30613, #a9000b);
-    border: 2px solid #ff6670;
-    border-radius: 12px;
-    box-shadow: 0 12px 35px #0009;
-    transform: rotate(-1deg);
+    margin: 35px auto 25px;
+    padding: 27px 20px;
+    background: linear-gradient(135deg, #f9df91, #c18b27, #f8dc87);
+    color: #17110a;
+    border: 4px solid #fff0bd;
+    outline: 1px solid #c18b27;
+    box-shadow: 0 12px 40px #0009;
+    position: relative;
 }
 
-.voucher-label {
-    font-size: 14px;
-    font-weight: bold;
+.voucher:before,
+.voucher:after {
+    content: "★";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 25px;
+}
+
+.voucher:before { left: 15px; }
+.voucher:after { right: 15px; }
+
+.voucher small {
+    font-size: 12px;
+    font-weight: 900;
     letter-spacing: 4px;
 }
 
-.voucher-amount {
-    font-size: clamp(65px, 15vw, 95px);
+.amount {
+    font-size: clamp(65px, 14vw, 95px);
     font-weight: 1000;
     line-height: 1.2;
+    letter-spacing: -4px;
 }
 
-.voucher-caption {
-    font-size: 15px;
-    font-weight: bold;
+.voucher-bottom {
+    font-size: 12px;
+    font-weight: 900;
     letter-spacing: 3px;
 }
 
-.claim-btn {
+.claim {
     display: inline-block;
-    background: #fff;
-    color: #d6000e;
-    padding: 19px 45px;
-    border-radius: 5px;
-    font-size: 19px;
-    font-weight: 1000;
+    padding: 19px 55px;
+    margin-top: 12px;
+    background: #e3061b;
+    color: white;
     text-decoration: none;
-    margin-top: 15px;
-    box-shadow: 0 6px 20px #0008;
-    transition: .2s;
+    font-size: 18px;
+    font-weight: 1000;
+    border-radius: 5px;
+    box-shadow: 0 6px 22px #e3061b55;
+    transition: .25s;
 }
 
-.claim-btn:hover {
-    background: #e30613;
-    color: white;
+.claim:hover {
+    background: #ff263b;
     transform: translateY(-3px);
 }
 
-.features {
+.highlights {
+    padding: 45px 7%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    max-width: 900px;
-    margin: auto;
-    padding: 35px 20px;
+    gap: 18px;
+    background: #111;
 }
 
-.feature {
-    background: #1d1d1d;
+.highlight {
+    padding: 25px 15px;
+    text-align: center;
+    background: #1a1a1a;
     border: 1px solid #333;
     border-radius: 8px;
-    padding: 22px 10px;
-    text-align: center;
 }
 
-.feature strong {
-    color: #ff2635;
-    display: block;
-    font-size: 15px;
-    margin-bottom: 8px;
+.highlight .symbol {
+    font-size: 30px;
+    margin-bottom: 12px;
 }
 
-.feature p {
+.highlight h3 {
+    color: #ed1428;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.highlight p {
+    color: #aaa;
     font-size: 12px;
-    color: #bbb;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-.footer {
+.disclaimer {
+    background: #080808;
+    border-top: 1px solid #333;
     text-align: center;
     padding: 25px 20px;
-    background: #080808;
-    border-top: 2px solid #e30613;
-    color: #999;
+    color: #888;
     font-size: 11px;
     line-height: 1.8;
 }
 
-@media(max-width: 550px) {
-    .features {
-        grid-template-columns: 1fr;
+@media(max-width: 600px) {
+    header {
+        padding: 0 20px;
+    }
+
+    .header-label {
+        font-size: 10px;
     }
 
     .hero {
-        min-height: 570px;
+        min-height: 620px;
         padding: 45px 15px;
+    }
+
+    .highlights {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+    }
+
+    .claim {
+        width: 100%;
     }
 }
 </style>
@@ -202,66 +236,70 @@ h1 span {
 
 <body>
 
-<div class="top-bar">
+<div class="top-strip">
     BOXING DAY • 26 DECEMBER • SOUTH AFRICA
 </div>
 
 <header>
-    <div class="logo">SPORTS<span> SPECIAL</span></div>
+    <div class="brand">SPORTS<span>ZONE</span></div>
+    <div class="header-label">BOXING DAY SPECIAL</div>
 </header>
 
 <section class="hero">
-
     <div class="hero-content">
 
-        <div class="badge">BOXING DAY PROMOTIONAL SPECIAL</div>
-
-        <h1>
-            MAKE YOUR<br>
-            <span>BOXING DAY</span><br>
-            COUNT!
-        </h1>
-
-        <p class="hero-description">
-            Celebrate the festive football season with our
-            R500 voucher promotional concept.
-        </p>
-
-        <div class="voucher-card">
-            <div class="voucher-label">BOXING DAY VOUCHER</div>
-            <div class="voucher-amount">R500</div>
-            <div class="voucher-caption">SPORTS SPECIAL</div>
+        <div class="eyebrow">
+            THE FESTIVE SPORTS CELEBRATION
         </div>
 
-        <a href="advert.html" class="claim-btn">
-            CLAIM NOW →
+        <h1>
+            BOXING DAY<br>
+            <span>JUST GOT BIGGER!</span>
+        </h1>
+
+        <p class="description">
+            Celebrate the football season with a special
+            R500 voucher-themed promotional experience.
+            Discover the excitement this Boxing Day!
+        </p>
+
+        <div class="voucher">
+            <small>FESTIVE VOUCHER CONCEPT</small>
+            <div class="amount">R500</div>
+            <div class="voucher-bottom">BOXING DAY EDITION</div>
+        </div>
+
+        <a href="advert.html" class="claim">
+            CLAIM NOW &nbsp; →
         </a>
 
     </div>
+</section>
+
+<section class="highlights">
+
+    <div class="highlight">
+        <div class="symbol">⚽</div>
+        <h3>FOOTBALL EXCITEMENT</h3>
+        <p>Celebrate the festive football season.</p>
+    </div>
+
+    <div class="highlight">
+        <div class="symbol">🎁</div>
+        <h3>R500 VOUCHER CONCEPT</h3>
+        <p>A festive promotional design for South Africa.</p>
+    </div>
+
+    <div class="highlight">
+        <div class="symbol">🇿🇦</div>
+        <h3>MADE FOR THE SEASON</h3>
+        <p>A Boxing Day themed advertising experience.</p>
+    </div>
 
 </section>
 
-<section class="features">
-
-    <div class="feature">
-        <strong>⚽ FOOTBALL</strong>
-        <p>Celebrate the excitement of the festive football season.</p>
-    </div>
-
-    <div class="feature">
-        <strong>🎁 R500 VOUCHER</strong>
-        <p>A promotional voucher concept for Boxing Day.</p>
-    </div>
-
-    <div class="feature">
-        <strong>🇿🇦 SOUTH AFRICA</strong>
-        <p>Festive-season promotional design for South African visitors.</p>
-    </div>
-
-</section>
-
-<footer class="footer">
- Check official terms and eligibility.
+<footer class="disclaimer">
+    login now to claim
 </footer>
 
 </body>
