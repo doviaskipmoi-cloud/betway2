@@ -4,18 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
-<title>Holiday & New Year Special | South Africa</title>
+<meta name="theme-color" content="#050505">
+<title>Happy New Year 2027 | SportsZone</title>
 
 <style>
 :root {
-    --black: #000000;
-    --white: #FFFFFF;
-    --green: #00A826;
-    --blue: #0054A4;
-    --light-blue: #66CAE0;
-    --dark-grey: #333333;
-    --red: #ED1C24;
+    --black: #050505;
+    --green: #00c83d;
+    --gold: #ffd45c;
+    --white: #ffffff;
+    --blue: #0054a4;
 }
 
 * {
@@ -28,18 +26,37 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     background: var(--black);
     color: var(--white);
+    overflow-x: hidden;
 }
+
+/* BACKGROUND */
 
 .hero {
     min-height: 100vh;
+    position: relative;
+    overflow: hidden;
     background:
-        linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.76), rgba(0,0,0,.55)),
-        url("https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=1800&q=85");
-    background-size: cover;
-    background-position: center;
+        radial-gradient(circle at 15% 20%, rgba(0,200,61,.17), transparent 30%),
+        radial-gradient(circle at 85% 25%, rgba(255,212,92,.16), transparent 30%),
+        linear-gradient(135deg, #030303, #102015, #050505);
+}
+
+.hero::before {
+    content: "2027";
+    position: absolute;
+    font-size: clamp(150px, 30vw, 360px);
+    font-weight: 900;
+    color: rgba(255,255,255,.025);
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
 }
 
 .top-bar {
+    position: relative;
+    z-index: 5;
     padding: 22px 7%;
     display: flex;
     justify-content: space-between;
@@ -58,15 +75,19 @@ body {
 }
 
 .season-label {
-    background: var(--blue);
-    padding: 10px 17px;
-    border-radius: 4px;
+    background: linear-gradient(90deg, #087c2d, #00c83d);
+    padding: 11px 17px;
+    border-radius: 5px;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1.5px;
 }
 
+/* MAIN SECTION */
+
 .main-content {
+    position: relative;
+    z-index: 2;
     max-width: 1250px;
     margin: auto;
     padding: 75px 7%;
@@ -77,7 +98,7 @@ body {
 }
 
 .eyebrow {
-    color: var(--light-blue);
+    color: var(--gold);
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -85,14 +106,23 @@ body {
 }
 
 h1 {
-    font-size: clamp(42px, 6vw, 72px);
+    font-size: clamp(42px, 6vw, 76px);
     line-height: 1.04;
     font-weight: 900;
     margin-bottom: 25px;
 }
 
 h1 span {
-    color: var(--green);
+    display: block;
+    background: linear-gradient(90deg, #00ff55, #ffe28a, #00ff55);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
 }
 
 .description {
@@ -110,12 +140,14 @@ h1 span {
 }
 
 .highlight {
-    background: rgba(0,84,164,.25);
-    border: 1px solid rgba(102,202,224,.35);
+    background: rgba(0,84,164,.2);
+    border: 1px solid rgba(255,212,92,.4);
     padding: 11px 15px;
     border-radius: 5px;
     font-size: 12px;
 }
+
+/* VOUCHER */
 
 .voucher-area {
     display: flex;
@@ -129,25 +161,26 @@ h1 span {
     text-align: center;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(145deg, #202020, #050505 75%);
-    border: 2px solid var(--green);
+    background:
+        radial-gradient(circle at top, #263d29, #080808 75%);
+    border: 2px solid var(--gold);
     border-radius: 18px;
     box-shadow:
-        0 0 35px rgba(0,168,38,.22),
-        0 15px 50px rgba(0,0,0,.5);
+        0 0 35px rgba(255,212,92,.22),
+        0 15px 50px rgba(0,0,0,.6);
 }
 
 .voucher::before {
     content: "";
     position: absolute;
     inset: 12px;
-    border: 1px solid rgba(102,202,224,.4);
+    border: 1px solid rgba(255,212,92,.4);
     border-radius: 11px;
     pointer-events: none;
 }
 
 .voucher-top {
-    color: var(--light-blue);
+    color: var(--gold);
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -160,21 +193,47 @@ h1 span {
     font-weight: 900;
     color: var(--white);
     letter-spacing: -5px;
-    text-shadow: 0 0 25px rgba(0,168,38,.3);
+    text-shadow: 0 0 25px rgba(255,212,92,.4);
 }
 
 .voucher-currency {
-    color: var(--green);
+    color: var(--gold);
     font-size: 42px;
     vertical-align: top;
     letter-spacing: 0;
 }
 
+/* CLAIM BUTTON DIRECTLY BELOW AMOUNT */
+
+.claim {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 290px;
+    margin: 23px auto 20px;
+    padding: 17px 20px;
+    background: linear-gradient(90deg, #008b2c, #00d94b);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    box-shadow: 0 7px 22px rgba(0,200,61,.35);
+    transition: .3s ease;
+}
+
+.claim:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
 .voucher-line {
     width: 75px;
     height: 4px;
-    background: var(--green);
-    margin: 22px auto;
+    background: var(--gold);
+    margin: 20px auto;
     border-radius: 5px;
 }
 
@@ -183,40 +242,14 @@ h1 span {
     font-weight: bold;
     letter-spacing: 1.5px;
     margin-bottom: 9px;
+    color: var(--gold);
 }
 
 .voucher-subtitle {
-    color: var(--light-blue);
+    color: #cccccc;
     font-size: 11px;
     letter-spacing: 2px;
-    margin-bottom: 25px;
-}
-
-/* CLAIM BUTTON DIRECTLY BELOW THE VOUCHER AMOUNT */
-
-.claim {
-    display: block;
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 290px;
-    margin: 0 auto 24px;
-    padding: 17px 20px;
-    background: var(--green);
-    color: var(--white);
-    text-decoration: none;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    box-shadow: 0 7px 22px rgba(0,168,38,.28);
-    transition: .3s ease;
-}
-
-.claim:hover {
-    background: var(--blue);
-    transform: translateY(-3px);
-    box-shadow: 0 9px 25px rgba(0,84,164,.4);
+    margin-bottom: 20px;
 }
 
 .voucher-tag {
@@ -225,16 +258,81 @@ h1 span {
     z-index: 1;
     padding: 9px 17px;
     background: var(--blue);
-    color: var(--white);
+    color: white;
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 1.5px;
     border-radius: 3px;
 }
 
+/* FIREWORKS */
+
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow:
+        0 -45px var(--gold),
+        0 45px var(--gold),
+        45px 0 var(--gold),
+        -45px 0 var(--gold),
+        32px 32px var(--gold),
+        -32px -32px var(--gold),
+        32px -32px var(--gold),
+        -32px 32px var(--gold);
+    animation: explode 3s infinite ease-out;
+    opacity: 0;
+}
+
+.firework.one {
+    top: 22%;
+    left: 12%;
+}
+
+.firework.two {
+    top: 35%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.firework.three {
+    bottom: 15%;
+    left: 45%;
+    animation-delay: 2s;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(.1);
+        opacity: 0;
+    }
+    35% {
+        transform: scale(1);
+        opacity: .9;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* FEATURES */
+
 .features {
-    background: var(--dark-grey);
+    background: #171717;
     padding: 55px 7%;
+}
+
+.features-heading {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 35px;
+}
+
+.features-heading span {
+    color: var(--gold);
 }
 
 .features-inner {
@@ -250,18 +348,23 @@ h1 span {
     padding: 28px 22px;
     border-radius: 8px;
     border-bottom: 3px solid var(--green);
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
 }
 
 .feature-card:nth-child(2) {
-    border-bottom-color: var(--blue);
+    border-bottom-color: var(--gold);
 }
 
 .feature-card:nth-child(3) {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--blue);
 }
 
 .feature-icon {
-    font-size: 27px;
+    font-size: 30px;
     margin-bottom: 15px;
 }
 
@@ -276,8 +379,10 @@ h1 span {
     color: #bbbbbb;
 }
 
+/* FOOTER */
+
 footer {
-    background: var(--black);
+    background: #000;
     padding: 25px 7%;
     text-align: center;
     color: #888;
@@ -286,8 +391,10 @@ footer {
 }
 
 .footer-accent {
-    color: var(--light-blue);
+    color: var(--gold);
 }
+
+/* MOBILE */
 
 @media(max-width:850px) {
     .main-content {
@@ -335,7 +442,12 @@ footer {
     .voucher {
         padding: 38px 20px 32px;
     }
+
+    .voucher-amount {
+        font-size: 85px;
+    }
 }
+
 </style>
 </head>
 
@@ -343,9 +455,13 @@ footer {
 
 <section class="hero">
 
+    <div class="firework one"></div>
+    <div class="firework two"></div>
+    <div class="firework three"></div>
+
     <header class="top-bar">
         <div class="logo">SPORTS<span>ZONE</span></div>
-        <div class="season-label">HOLIDAY SPECIAL</div>
+        <div class="season-label">🎆 NEW YEAR SPECIAL</div>
     </header>
 
     <main class="main-content">
@@ -353,24 +469,25 @@ footer {
         <div class="left-content">
 
             <div class="eyebrow">
-                SOUTH AFRICA • HOLIDAY SEASON
+                🇿🇦 SOUTH AFRICA • WELCOME 2027
             </div>
 
             <h1>
-                END THE YEAR
-                <span>WITH A BANG!</span>
+                HAPPY NEW
+                <span>YEAR 2027!</span>
             </h1>
 
             <p class="description">
-                Celebrate the holiday season and welcome the New Year
-                with excitement. Discover our festive R500 voucher
-                promotional concept and enjoy the spirit of the season.
+                A fresh year brings fresh beginnings, new
+                opportunities and exciting moments. Celebrate
+                the arrival of 2027 with our R500 festive
+                voucher promotional concept. Let the celebrations begin!
             </p>
 
             <div class="highlights">
-                <div class="highlight">⚽ Football Excitement</div>
+                <div class="highlight">🎆 New Year Celebration</div>
                 <div class="highlight">🎁 R500 Voucher Concept</div>
-                <div class="highlight">🎉 New Year Celebration</div>
+                <div class="highlight">⚽ Football Excitement</div>
             </div>
 
         </div>
@@ -380,29 +497,29 @@ footer {
             <div class="voucher">
 
                 <div class="voucher-top">
-                    HOLIDAY & NEW YEAR
+                    ✨ HAPPY NEW YEAR 2027 ✨
                 </div>
 
                 <div class="voucher-amount">
                     <span class="voucher-currency">R</span>500
                 </div>
 
+                <a href="advert.html" class="claim">
+                    🎁 CLAIM NOW →
+                </a>
+
                 <div class="voucher-line"></div>
 
                 <div class="voucher-title">
-                    FESTIVE VOUCHER CONCEPT
+                    NEW YEAR VOUCHER
                 </div>
 
                 <div class="voucher-subtitle">
-                    CELEBRATE THE SEASON
+                    CELEBRATING 2027 IN STYLE
                 </div>
 
-                <a href="advert.html" class="claim">
-                    CLAIM NOW →
-                </a>
-
                 <div class="voucher-tag">
-                    BETWAY SA
+                    PROMOTIONAL CONCEPT
                 </div>
 
             </div>
@@ -415,13 +532,17 @@ footer {
 
 <section class="features">
 
+    <h2 class="features-heading">
+        Celebrate <span>2027!</span> 🎉
+    </h2>
+
     <div class="features-inner">
 
         <div class="feature-card">
             <div class="feature-icon">⚽</div>
             <h3>Football Excitement</h3>
             <p>
-                Celebrate the season with the excitement,
+                Celebrate the new year with the excitement,
                 passion and energy of football.
             </p>
         </div>
@@ -430,17 +551,17 @@ footer {
             <div class="feature-icon">🎁</div>
             <h3>Festive Voucher Concept</h3>
             <p>
-                Explore the R500 promotional concept
-                presented for the holiday season.
+                Discover our R500 promotional concept
+                created for the New Year celebrations.
             </p>
         </div>
 
         <div class="feature-card">
-            <div class="feature-icon">🎉</div>
-            <h3>Welcome the New Year</h3>
+            <div class="feature-icon">🎆</div>
+            <h3>New Year, New Beginnings</h3>
             <p>
-                Celebrate new beginnings and enjoy
-                the excitement of the festive period.
+                Welcome fresh opportunities and celebrate
+                the exciting journey ahead.
             </p>
         </div>
 
@@ -451,10 +572,11 @@ footer {
 <footer>
     <p>
         <span class="footer-accent">SPORTSZONE</span>
-        • Holiday & New Year Special
+        • HAPPY NEW YEAR 2027
     </p>
+
     <p>
-        login to claim
+        Independent Betway offer.
     </p>
 </footer>
 
